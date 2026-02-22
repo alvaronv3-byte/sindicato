@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afiliación - ASTUA LIMASAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- SUPABASE SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // CONFIGURACIÓN SUPABASE
+        const supabaseUrl = 'https://nlycvxdqebgundpvsjbh.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5seWN2eGRxZWJndW5kcHZzamJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEzMzYxNjMsImV4cCI6MjA3NjkxMjE2M30.tBtHpuQ4cBv7fR2xjoaqK8DM55_iIw7IEmL4uKEzCJk';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+    </script>
+    <style>
+        /* --- ESTILOS MODERNOS PARA FORMULARIO DE AFILIACIÓN --- */
+        :root {
+            --primary: #0bb33a;
+            --secondary: #1d4080;
+            --accent: #863089;
+            --light: #f8faf7;
+            --dark: #2e5a1e;
+            --text: #333333;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-color: #f9fbf8;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: var(--white);
+            padding: 1.2rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(11, 179, 58, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtext {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-top: -5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2a4fa3 100%);
+            color: var(--white);
+            padding: 0.7rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(29, 64, 128, 0.2);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #153570 0%, var(--secondary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(29, 64, 128, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 24px;
+            justify-content: space-between;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 179, 58, 0.95) 0%, rgba(29, 64, 128, 0.95) 100%);
+            color: var(--white);
+            padding: 140px 0 60px;
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,50 Q50,0 100,50 T200,50" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            animation: fadeInUp 1s ease;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.2s both;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 2px;
+        }
+
+        /* Formulario de Afiliación */
+        .registration-form {
+            background: var(--white);
+            padding: 3.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin: 2rem auto;
+            max-width: 900px;
+            border: 1px solid rgba(11, 179, 58, 0.1);
+            transition: var(--transition);
+        }
+
+        .registration-form:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .form-section {
+            margin-bottom: 3.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .form-section-title {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(11, 179, 58, 0.2);
+            position: relative;
+        }
+
+        .form-section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(11, 179, 58, 0.15);
+        }
+
+        .form-group input:valid:not(:placeholder-shown) {
+            border-color: #10b981;
+        }
+
+        .form-full-width {
+            grid-column: span 2;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ef4444;
+        }
+
+        /* Iconos dentro de inputs */
+        .form-group i {
+            position: absolute;
+            right: 16px;
+            top: 44px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Checkboxes de políticas */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 8px;
+            background: rgba(11, 179, 58, 0.03);
+            border: 1px solid rgba(11, 179, 58, 0.1);
+            transition: var(--transition);
+        }
+
+        .checkbox-group:hover {
+            background: rgba(11, 179, 58, 0.05);
+            border-color: rgba(11, 179, 58, 0.2);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .checkbox-label {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        .checkbox-label a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .checkbox-label a:hover {
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary);
+        }
+
+        /* Opciones de jornada */
+        .jornada-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .radio-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .radio-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .radio-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .radio-option:hover::before {
+            opacity: 1;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .radio-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text);
+            font-size: 1.2rem;
+        }
+
+        .precio {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 1rem 0;
+        }
+
+        .jornada-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-content {
+            border-color: var(--secondary);
+            background: rgba(29, 64, 128, 0.02);
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-content::before {
+            opacity: 1;
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-content .radio-label {
+            color: var(--secondary);
+        }
+
+        .radio-option input[type="radio"]:checked + .radio-content .precio {
+            color: var(--primary);
+        }
+
+        .radio-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Precio final */
+        #precio-final {
+            background: linear-gradient(135deg, rgba(11, 179, 58, 0.05) 0%, rgba(29, 64, 128, 0.05) 100%);
+            border: 2px solid rgba(11, 179, 58, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .precio-header {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .precio-valor {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+
+        .redireccion-info {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 1.8rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #f39c12;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .redireccion-info i {
+            color: #f39c12;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stripe-info {
+            background: linear-gradient(135deg, #635bff, #8a84ff);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .stripe-info i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, var(--light), #e8f5e8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            border: 2px dashed var(--primary);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+
+        /* Estados de carga y éxito */
+        .loading-state, .success-state, .error-state {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading-state i, .success-state i, .error-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .loading-state {
+            color: #f39c12;
+        }
+
+        .success-state {
+            color: var(--primary);
+        }
+
+        .error-state {
+            color: #e74c3c;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem auto 2rem;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #e5e7eb;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            background: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--gray);
+            border: 3px solid #e5e7eb;
+            transition: var(--transition);
+        }
+
+        .step.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .step.completed {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .step-label {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, #0a9c32 100%);
+            color: var(--white);
+            padding: 4rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+        }
+
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .form-row, .jornada-options {
+                grid-template-columns: 1fr;
+            }
+            .form-full-width {
+                grid-column: span 1;
+            }
+            .progress-steps {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: flex-start;
+            }
+            .progress-steps::before {
+                display: none;
+            }
+            .step {
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 100px;
+                gap: 0;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 1.2rem 2rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                color: var(--text);
+            }
+            
+            .nav-link::after {
+                display: none;
+            }
+            
+            .nav-btn {
+                margin: 2rem;
+                text-align: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 120px 0 40px;
+                margin-top: 70px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .registration-form {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .form-section {
+                padding-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .jornada-options {
+                gap: 1rem;
+            }
+            
+            .radio-option {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="LOGO ASTUA.jpeg" alt="Logo ASTUA LIMASAM" class="logo-img">
+                <div>
+                    <div class="logo-text">ASTUA LIMASAM</div>
+                    <div class="logo-subtext">Sindicato de Trabajadores</div>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index2.html" class="nav-link">Inicio</a></li>
+                <li><a href="index2.html#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="index2.html#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="noticias.html" class="nav-link">Noticias</a></li>
+                <li><a href="index2.html#contacto" class="nav-link">Contacto</a></li>
+                <li><a href="afiliacion.html" class="nav-btn">Afiliación</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Afiliación ASTUA LIMASAM</h1>
+            <p class="hero-subtitle">Únete a nuestra familia sindical y defiende tus derechos laborales</p>
+        </div>
+    </section>
+
+    <!-- Progress Steps -->
+    <div class="container">
+        <div class="progress-steps">
+            <div class="step active">1</div>
+            <div class="step">2</div>
+            <div class="step">3</div>
+            <div class="step">4</div>
+        </div>
+    </div>
+
+    <!-- Formulario de Afiliación -->
+    <section class="membership">
+        <div class="container">
+            <h2 class="section-title">Formulario de Registro</h2>
+            
+            <div class="registration-form">
+                <form id="afiliacion-form">
+                    <!-- Datos Personales -->
+                    <div class="form-section">
+                        <h3 class="form-section-title"><i class="fas fa-user"></i> Datos Personales</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">Nombre</label>
+                                <input type="text" name="nombre" required placeholder="Tu nombre">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="required">Primer apellido</label>
+                                <input type="text" name="primer_apellido" required placeholder="Primer apellido">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Segundo apellido</label>
+                                <input type="text" name="segundo_apellido" placeholder="Segundo apellido (opcional)">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="required">Tipo de identificación</label>
+                                <select name="tipo_identificacion" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="dni">DNI</option>
+                                    <option value="nie">NIE</option>
+                                    <option value="pasaporte">Pasaporte</option>
+                                </select>
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group form-full-width">
+                                <label class="required">Nº identificación</label>
+                                <input type="text" name="numero_identificacion" required placeholder="Número de identificación">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos de Contacto -->
+                    <div class="form-section">
+                        <h3 class="form-section-title"><i class="fas fa-address-book"></i> Datos de Contacto</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">Móvil</label>
+                                <input type="tel" name="movil" required placeholder="+34 600 000 000">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="required">Confirmar móvil</label>
+                                <input type="tel" name="confirmar_movil" required placeholder="Confirma tu móvil">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="required">Correo electrónico</label>
+                                <input type="email" name="email" required placeholder="tucorreo@ejemplo.com">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="required">Confirmar correo</label>
+                                <input type="email" name="confirmar_email" required placeholder="Confirma tu correo">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Políticas y Términos -->
+                    <div class="form-section">
+                        <h3 class="form-section-title"><i class="fas fa-file-contract"></i> Políticas y Términos</h3>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="politica-privacidad" name="politica_privacidad" required>
+                            <label for="politica-privacidad" class="checkbox-label">
+                                <strong>He leído y acepto la <a href="POLÍTICA DE PRIVACIDAD Y AUTORIZACIÓN PARA EL TRATAMIENTO DE DATOS PERSONALES.pdf" target="_blank">Política de Privacidad</a></strong> 
+                                y autorizo el tratamiento de mis datos personales para la gestión de mi afiliación.
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terminos-condiciones" name="terminos_condiciones" required>
+                            <label for="terminos-condiciones" class="checkbox-label">
+                                <strong>Acepto los <a href="TÉRMINOS Y CONDICIONES DE AFILIACIÓN.pdf" target="_blank">Términos y Condiciones</a> de afiliación</strong> 
+                                y me comprometo al pago de la cuota mensual establecida.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Selección de Jornada -->
+                    <div class="form-section">
+                        <h3 class="form-section-title"><i class="fas fa-calendar-alt"></i> Selecciona tu tipo de jornada</h3>
+                        
+                        <div class="stripe-info">
+                            <i class="fab fa-stripe"></i>
+                            <p><strong>Pago 100% seguro con Stripe</strong><br>Tu información de pago está protegida con encriptación de grado bancario.</p>
+                        </div>
+                        
+                        <div class="redireccion-info">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p><strong>¡Atención!</strong> Al seleccionar tu jornada serás redirigido a Stripe para configurar el pago automático mensual.</p>
+                        </div>
+                        
+                        <div class="jornada-options">
+                            <label class="radio-option">
+                                <input type="radio" name="jornada" value="completa" data-precio="10.50">
+                                <div class="radio-content">
+                                    <span class="radio-label">Jornada Completa</span>
+                                    <div class="precio">10,50€/mes</div>
+                                    <div class="jornada-desc">Para trabajadores con jornada completa</div>
+                                    <i class="fas fa-briefcase" style="font-size: 2rem; margin-top: 1rem; color: var(--primary);"></i>
+                                </div>
+                            </label>
+                            
+                            <label class="radio-option">
+                                <input type="radio" name="jornada" value="parcial" data-precio="5.50">
+                                <div class="radio-content">
+                                    <span class="radio-label">Jornada Parcial</span>
+                                    <div class="precio">5,50€/mes</div>
+                                    <div class="jornada-desc">Para trabajadores con jornada parcial</div>
+                                    <i class="fas fa-clock" style="font-size: 2rem; margin-top: 1rem; color: var(--primary);"></i>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div id="precio-final" style="display: none;">
+                            <div class="precio-header">
+                                <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                                ¡Todo listo para finalizar!
+                            </div>
+                            <div class="precio-valor" id="precio-seleccionado">0,00</div>
+                            <p style="color: var(--gray); margin-bottom: 1.5rem;">€/mes (cobro automático)</p>
+                            
+                            <div class="countdown-box">
+                                <p><i class="fas fa-redo"></i> Redirigiendo a Stripe en</p>
+                                <div class="countdown-number" id="contador">3</div>
+                                <p>segundos...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="form-row">
+                        <div class="form-group form-full-width" style="text-align: center; margin-top: 2rem;">
+                            <div style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 1.5rem; border-radius: 10px;">
+                                <i class="fas fa-shield-alt" style="color: var(--secondary); font-size: 2rem; margin-bottom: 1rem;"></i>
+                                <p style="color: var(--text); font-weight: 600;">
+                                    💳 Pago seguro con Stripe - Cobro automático mensual
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ASTUA LIMASAM</h4>
+                    <p>Defendiendo los derechos laborales con compromiso, profesionalismo y dedicación.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="index2.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="index2.html#nosotros"><i class="fas fa-chevron-right"></i> Nosotros</a></li>
+                        <li><a href="index2.html#servicios"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                        <li><a href="noticias.html"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="index2.html#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                        <li><a href="afiliacion.html"><i class="fas fa-chevron-right"></i> Afiliación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentación Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="POLÍTICA DE PRIVACIDAD Y AUTORIZACIÓN PARA EL TRATAMIENTO DE DATOS PERSONALES.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Política de Privacidad</a></li>
+                        <li><a href="TÉRMINOS Y CONDICIONES DE AFILIACIÓN.pdf" target="_blank"><i class="fas fa-file-contract"></i> Términos y Condiciones</a></li>
+                        <li><a href="AVISO LEGAL.pdf" target="_blank"><i class="fas fa-gavel"></i> Aviso Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ASTUA LIMASAM. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        let contadorInterval;
+        let tiempoRestante = 3;
+        let jornadaSeleccionada = null;
+        let precioSeleccionado = null;
+
+        // Actualizar progress steps
+        function updateProgressSteps() {
+            const steps = document.querySelectorAll('.step');
+            const formSections = document.querySelectorAll('.form-section');
+            
+            formSections.forEach((section, index) => {
+                const inputs = section.querySelectorAll('input, select, textarea');
+                let allFilled = true;
+                
+                inputs.forEach(input => {
+                    if (input.hasAttribute('required') && !input.value.trim()) {
+                        allFilled = false;
+                    }
+                });
+                
+                if (allFilled && steps[index + 1]) {
+                    steps[index + 1].classList.add('completed');
+                }
+            });
+        }
+
+        // Redirigir a Stripe al seleccionar jornada
+        document.querySelectorAll('input[name="jornada"]').forEach(radio => {
+            radio.addEventListener('change', async function() {
+                if (!validarFormulario()) {
+                    this.checked = false;
+                    return;
+                }
+
+                const precio = this.getAttribute('data-precio');
+                const jornada = this.value;
+                
+                jornadaSeleccionada = jornada;
+                precioSeleccionado = precio;
+                
+                document.getElementById('precio-seleccionado').textContent = precio.replace('.', ',');
+                document.getElementById('precio-final').style.display = 'block';
+                
+                tiempoRestante = 3;
+                document.getElementById('contador').textContent = tiempoRestante;
+                
+                // Actualizar progress step
+                document.querySelectorAll('.step')[3].classList.add('active');
+                
+                contadorInterval = setInterval(async () => {
+                    tiempoRestante--;
+                    document.getElementById('contador').textContent = tiempoRestante;
+                    
+                    if (tiempoRestante <= 0) {
+                        clearInterval(contadorInterval);
+                        await guardarDatosYRedirigir();
+                    }
+                }, 1000);
+            });
+        });
+
+        // Función MEJORADA - Guardado silencioso
+        async function guardarDatosYRedirigir() {
+            console.log('💾 Guardando datos silenciosamente...');
+            
+            try {
+                // Obtener datos del formulario
+                const formData = new FormData(document.getElementById('afiliacion-form'));
+                const email = formData.get('email');
+                
+                // Preparar datos para Supabase
+                const datosAfiliado = {
+                    nombre: formData.get('nombre'),
+                    primer_apellido: formData.get('primer_apellido'),
+                    segundo_apellido: formData.get('segundo_apellido'),
+                    tipo_identificacion: formData.get('tipo_identificacion'),
+                    numero_identificacion: formData.get('numero_identificacion'),
+                    movil: formData.get('movil'),
+                    email: email,
+                    jornada: jornadaSeleccionada,
+                    precio: precioSeleccionado,
+                    estado_pago: 'pendiente',
+                    fecha_registro: new Date().toISOString(),
+                    stripe_session_id: 'pending_' + Date.now()
+                };
+
+                console.log('📤 Enviando datos a Supabase (silenciosamente)...', datosAfiliado);
+
+                // INTENTAR GUARDAR EN SUPABASE SILENCIOSAMENTE
+                const { data, error } = await supabase
+                    .from('afiliados')
+                    .insert([datosAfiliado])
+                    .select();
+
+                if (error) {
+                    console.error('❌ ERROR Supabase (silencioso):', error);
+                    
+                    // Si hay error de RLS, redirigir igualmente sin alerta
+                    if (error.message.includes('row-level security policy')) {
+                        console.warn('⚠️ RLS no configurado, pero continuando...');
+                        // Continuar sin guardar
+                        redirigirAStripe(email, 'temp_' + Date.now());
+                        return;
+                    } else {
+                        // Otro error - redirigir igualmente sin alerta
+                        console.warn('⚠️ Error Supabase, pero continuando...');
+                        redirigirAStripe(email, 'temp_' + Date.now());
+                        return;
+                    }
+                }
+
+                // ÉXITO - Datos guardados silenciosamente
+                console.log('✅ DATOS GUARDADOS EN SUPABASE (silencioso):', data);
+                const afiliadoId = data[0].id;
+                
+                // Redirigir a Stripe sin mostrar alerta al usuario
+                redirigirAStripe(email, afiliadoId);
+
+            } catch (error) {
+                console.error('💥 Error inesperado (silencioso):', error);
+                // En caso de error inesperado, redirigir igualmente
+                const email = document.querySelector('input[name="email"]').value;
+                redirigirAStripe(email, 'error_' + Date.now());
+            }
+        }
+
+        // Función para redirigir a Stripe
+        function redirigirAStripe(email, afiliadoId) {
+            console.log('🔄 Redirigiendo a Stripe...');
+            
+            const enlacesStripe = {
+                completa: 'https://buy.stripe.com/test_dRm4gA7FSfbw0UMdUG8k800',
+                parcial: 'https://buy.stripe.com/test_5kQ28s4tG4wSbzqeYK8k801'
+            };
+
+            const stripeParams = new URLSearchParams({
+                prefilled_email: email,
+                client_reference_id: afiliadoId.toString(),
+            });
+
+            const stripeUrl = `${enlacesStripe[jornadaSeleccionada]}?${stripeParams}`;
+            console.log('🔗 URL de Stripe:', stripeUrl);
+            
+            // Redirigir inmediatamente SIN alertas
+            window.location.href = stripeUrl;
+        }
+
+        // Validación del formulario
+        function validarFormulario() {
+            const form = document.getElementById('afiliacion-form');
+            const camposRequeridos = form.querySelectorAll('[required]');
+            let valido = true;
+
+            camposRequeridos.forEach(campo => {
+                if (!campo.value.trim()) {
+                    campo.style.borderColor = '#ef4444';
+                    valido = false;
+                } else {
+                    campo.style.borderColor = '';
+                }
+            });
+
+            if (!valido) {
+                alert('Por favor, completa todos los campos requeridos');
+                return false;
+            }
+
+            const movil = document.querySelector('input[name="movil"]').value;
+            const confirmarMovil = document.querySelector('input[name="confirmar_movil"]').value;
+            if (movil !== confirmarMovil) {
+                alert('Los números de móvil no coinciden');
+                return false;
+            }
+
+            const email = document.querySelector('input[name="email"]').value;
+            const confirmarEmail = document.querySelector('input[name="confirmar_email"]').value;
+            if (email !== confirmarEmail) {
+                alert('Los correos electrónicos no coinciden');
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, introduce un email válido');
+                return false;
+            }
+
+            if (!document.getElementById('politica-privacidad').checked) {
+                alert('Debes aceptar la política de privacidad');
+                return false;
+            }
+
+            if (!document.getElementById('terminos-condiciones').checked) {
+                alert('Debes aceptar los términos y condiciones');
+                return false;
+            }
+
+            return true;
+        }
+
+        function resetearFormulario() {
+            document.querySelectorAll('input[name="jornada"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.getElementById('precio-final').style.display = 'none';
+            if (contadorInterval) {
+                clearInterval(contadorInterval);
+            }
+        }
+
+        // Menú hamburguesa
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-menu').classList.toggle('active');
+            document.body.style.overflow = document.querySelector('.nav-menu').classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.hamburger').classList.remove('active');
+                document.querySelector('.nav-menu').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        document.getElementById('afiliacion-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+
+        // Actualizar progress steps al cambiar campos
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('input', function() {
+                this.style.borderColor = '';
+                updateProgressSteps();
+            });
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target) && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Inicializar progress steps
+        updateProgressSteps();
+    </script>
+</body>
+</html>

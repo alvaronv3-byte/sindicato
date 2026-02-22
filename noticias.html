@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias - ASTUA LIMASAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0bb33a;
+            --secondary: #1d4080;
+            --accent: #863089;
+            --light: #f8faf7;
+            --dark: #2e5a1e;
+            --text: #333333;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Header y Navegación - IDÉNTICO AL INDEX */
+        header {
+            background: var(--white);
+            padding: 1.2rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid rgba(11, 179, 58, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-subtext {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-top: -5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, #2a4fa3 100%);
+            color: var(--white);
+            padding: 0.7rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(29, 64, 128, 0.2);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #153570 0%, var(--secondary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(29, 64, 128, 0.3);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 24px;
+            justify-content: space-between;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Hero Section para Noticias */
+        .hero-news {
+            background: linear-gradient(135deg, rgba(11, 179, 58, 0.95) 0%, rgba(29, 64, 128, 0.95) 100%);
+            color: var(--white);
+            padding: 160px 0 80px;
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-news::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,50 Q50,0 100,50 T200,50" stroke="rgba(255,255,255,0.05)" stroke-width="2" fill="none"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Filtros de Noticias */
+        .news-filters {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(11, 179, 58, 0.1);
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .filters-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(11, 179, 58, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .filter-categories {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: var(--white);
+            border: 1px solid #e5e7eb;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Grid de Noticias */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--primary);
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .news-image-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .news-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            background: var(--primary);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .news-excerpt {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #f1f5f9;
+            margin-top: auto;
+        }
+
+        .news-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .read-more-btn {
+            background: transparent;
+            color: var(--secondary);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .read-more-btn:hover {
+            color: var(--primary);
+            gap: 0.8rem;
+        }
+
+        /* Estado vacío */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            max-width: 600px;
+            margin: 3rem auto;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-title {
+            font-size: 1.8rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .empty-text {
+            color: #9ca3af;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        /* Modal para ver noticia completa */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: var(--white);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0a9c32 100%);
+            color: var(--white);
+            padding: 1.8rem 2rem;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-category {
+            background: var(--light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .modal-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .modal-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .modal-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer - IDÉNTICO AL INDEX */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, #0a9c32 100%);
+            color: var(--white);
+            padding: 4rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .filters-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 100px;
+                gap: 0;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 1.2rem 2rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                color: var(--text);
+            }
+            
+            .nav-link::after {
+                display: none;
+            }
+            
+            .nav-btn {
+                margin: 2rem;
+                text-align: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-news {
+                padding: 140px 0 60px;
+                margin-top: 70px;
+            }
+            
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .main-container {
+                padding: 3rem 1.5rem;
+            }
+            
+            .news-filters {
+                padding: 2rem;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+            
+            .modal-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation - IDÉNTICO al index -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="LOGO ASTUA.jpeg" alt="Logo ASTUA LIMASAM" class="logo-img">
+                <div>
+                    <div class="logo-text">ASTUA LIMASAM</div>
+                    <div class="logo-subtext">Sindicato de Trabajadores</div>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index2.html" class="nav-link">Inicio</a></li>
+                <li><a href="index2.html" class="nav-link">Nosotros</a></li>
+                <li><a href="index2.html" class="nav-link">Servicios</a></li>
+                <li><a href="noticias.html" class="nav-link active">Noticias</a></li>
+                <li><a href="index2.html" class="nav-link">Contacto</a></li>
+                <li><a href="afiliacion.html" class="nav-btn">Afiliación</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section para Noticias -->
+    <section class="hero-news">
+        <div class="hero-content">
+            <h1 class="hero-title">Noticias ASTUA LIMASAM</h1>
+            <p class="hero-subtitle">Mantente informado sobre nuestras actividades, logros y las últimas novedades del sindicato.</p>
+        </div>
+    </section>
+
+    <!-- Contenedor Principal -->
+    <div class="main-container">
+        <!-- Filtros de Noticias -->
+        <div class="news-filters">
+            <div class="filters-header">
+                <h2 class="filters-title">Todas las Noticias</h2>
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Buscar noticias..." id="search-input">
+                </div>
+            </div>
+            
+            <div class="filter-categories">
+                <button class="filter-btn active" onclick="filterNews('all')">Todas</button>
+                <button class="filter-btn" onclick="filterNews('eventos')">Eventos</button>
+                <button class="filter-btn" onclick="filterNews('anuncios')">Anuncios</button>
+                <button class="filter-btn" onclick="filterNews('logros')">Logros</button>
+                <button class="filter-btn" onclick="filterNews('actualizaciones')">Actualizaciones</button>
+            </div>
+        </div>
+
+        <!-- Grid de Noticias -->
+        <div id="news-container" class="news-grid">
+            <!-- Las noticias se cargarán aquí dinámicamente desde WordPress -->
+        </div>
+
+        <!-- Estado vacío -->
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <i class="far fa-newspaper"></i>
+            </div>
+            <h3 class="empty-title">No hay noticias disponibles</h3>
+            <p class="empty-text">Próximamente publicaremos las últimas novedades del sindicato.</p>
+        </div>
+    </div>
+
+    <!-- Modal para ver noticia completa -->
+    <div id="news-modal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title"></h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img id="modal-image" class="modal-image" alt="">
+                <div class="modal-meta">
+                    <span id="modal-category" class="modal-category"></span>
+                    <span id="modal-date" class="modal-date">
+                        <i class="far fa-calendar"></i> <span id="modal-date-text"></span>
+                    </span>
+                </div>
+                <div id="modal-content" class="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - IDÉNTICO al index -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ASTUA LIMASAM</h4>
+                    <p>Defendiendo los derechos laborales con compromiso, profesionalismo y dedicación. Unidos por un futuro laboral más justo y equitativo.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="index2.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                        <li><a href="index2.html"><i class="fas fa-chevron-right"></i> Nosotros</a></li>
+                        <li><a href="index2.html"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                        <li><a href="noticias.html"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="index2.html"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                        <li><a href="afiliacion.html"><i class="fas fa-chevron-right"></i> Afiliación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentación Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="POLÍTICA DE PRIVACIDAD Y AUTORIZACIÓN PARA EL TRATAMIENTO DE DATOS PERSONALES.pdf" target="_blank"><i class="fas fa-file-pdf"></i> Política de Privacidad</a></li>
+                        <li><a href="TÉRMINOS Y CONDICIONES DE AFILIACIÓN.pdf" target="_blank"><i class="fas fa-file-contract"></i> Términos y Condiciones</a></li>
+                        <li><a href="AVISO LEGAL.pdf" target="_blank"><i class="fas fa-gavel"></i> Aviso Legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ASTUA LIMASAM. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =============================================
+        // INSTRUCCIONES PARA WORDPRESS
+        // =============================================
+        // Para que este código funcione en WordPress:
+        // 1. Crea un Custom Post Type llamado "Noticias" con las categorías: eventos, anuncios, logros, actualizaciones
+        // 2. Reemplaza esta variable estática con una llamada a la API REST de WordPress:
+        //    fetch('/wp-json/wp/v2/noticias?_embed')
+        // 3. Mapea los campos de WordPress a las propiedades del objeto news
+        // =============================================
+        
+        // Configuración inicial
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let allNews = [];
+
+        // Función para cargar noticias desde WordPress
+        async function loadNewsFromWordPress() {
+            try {
+                // EJEMPLO DE CÓMO SERÍA EN WORDPRESS:
+                // const response = await fetch('/wp-json/wp/v2/noticias?per_page=20&_embed');
+                // const data = await response.json();
+                // allNews = data.map(item => ({
+                //     id: item.id,
+                //     title: item.title.rendered,
+                //     image: item._embedded['wp:featuredmedia']?.[0]?.source_url || 'imagen-por-defecto.jpg',
+                //     category: item.categories?.[0]?.slug || 'general',
+                //     content: item.content.rendered.replace(/<[^>]*>/g, ''), // Limpiar HTML para extracto
+                //     date: item.date
+                // }));
+                
+                // displayNews();
+                
+                // MIENTRAS TANTO, USAMOS DATOS DE EJEMPLO:
+                allNews = [
+                    {
+                        id: '1',
+                        title: 'Limasam recibe un premio por su modelo de puntos limpios de proximidad en Málaga',
+                        image: 'https://lamdata.es/wp-content/uploads/2023/11/1-1.png',
+                        category: 'logros',
+                        content: 'Málaga, España – La empresa municipal de limpieza Limasam ha sido reconocida con el Premio Andalucía de Medio Ambiente en la categoría de economía circular por su innovador modelo de puntos limpios de proximidad (PLP), una iniciativa que acerca la gestión de residuos a los barrios de Málaga y promueve la participación ciudadana en la separación y reciclaje de residuos.\n\nEl galardón, otorgado por la Junta de Andalucía a través de la consejería de Sostenibilidad y Medio Ambiente, destaca el papel de estos puntos limpios en la estrategia de economía circular urbana de la ciudad. Los PLP permiten a los vecinos depositar residuos domésticos que requieren tratamiento especial —como pilas, pequeños aparatos electrónicos, bombillas o aceite vegetal usado— de forma accesible y eficaz.\n\nLa iniciativa ha contado con la instalación de 14 Puntos Limpios de Proximidad, que han supuesto una inversión municipal de más de 613.000 €. Estos dispositivos buscan facilitar el reciclaje, aumentar la recogida selectiva y fomentar una gestión más responsable de residuos en toda la ciudad.\n\nCon este premio, Limasam y el Ayuntamiento de Málaga refuerzan su compromiso con la sostenibilidad ambiental y con la construcción de una ciudad más limpia y respetuosa con el medio ambiente.',
+                        date: '2026-02-04T15:08:01.150Z'
+                    },
+                    {
+                        id: '2',
+                        title: 'PSOE y sindicatos intensifican las críticas a Limasam por la limpieza urbana en Málaga',
+                        image: 'https://image.ondacero.es/clipping/cmsimages01/2019/02/11/FA0D9B23-35F7-4548-9473-B9F744964251/70.jpg?crop=1920,1080,x0,y0&width=480&height=270&optimize=high&format=webply',
+                        category: 'anuncios',
+                        content: 'Málaga, España – En medio de un creciente debate público sobre el estado de la limpieza en la ciudad, el Partido Socialista Obrero Español (PSOE) y varios sindicatos han intensificado sus reproches hacia la gestión de Limasam, la empresa municipal responsable de la limpieza urbana.\n\nSegún comunicados oficiales y declaraciones públicas, representantes del PSOE han insistido en que algunas zonas de Málaga presentan deficiencias notables en la recogida de residuos y el mantenimiento de calles, afirmando que esto refleja una mala planificación y falta de recursos efectivos por parte de la dirección de Limasam.\n\nPor su parte, sindicatos como UGT, UTL, STAL y USO han denunciado que, pese a que Limasam cuenta con más medios humanos y económicos que en años anteriores, el servicio no está logrando mantener la limpieza de forma uniforme en toda la ciudad. Estas organizaciones han señalado una falta de personal operativo y equipos adecuados, lo que estaría complicando el trabajo diario de los operarios a pie de calle.\n\nEn respuesta, la dirección de Limasam ha defendido la gestión interna, subrayando que este año se han realizado miles de jornadas efectivas de trabajo más que en 2024 y que se han incrementado los medios de barrido mecánico para reforzar el servicio.\n\nEl debate se ha trasladado también a la esfera política municipal, donde distintos grupos han intercambiado críticas y propuestas sobre cómo mejorar el servicio de limpieza urbana en los próximos meses, especialmente en barrios fuera del centro histórico.',
+                        date: '2026-02-04T15:01:38.512Z'
+                    },
+                    {
+                        id: '3',
+                        title: 'Limasam refuerza la limpieza en barrios y zonas verdes de Málaga',
+                        image: 'https://limpiezademalaga.es/wp-content/uploads/2023/08/somos-limasam.jpg',
+                        category: 'anuncios',
+                        content: 'Málaga – La empresa municipal de limpieza de Málaga, Limasam, ha anunciado un refuerzo de los trabajos de limpieza y mantenimiento en distintos barrios de la ciudad, con especial atención a zonas verdes, espacios públicos y áreas de alta afluencia.\n\nSegún ha comunicado la entidad, estas actuaciones buscan mejorar la imagen urbana y la higiene en puntos donde se concentra un mayor tránsito de vecinos y visitantes. Los trabajos incluyen limpieza viaria, retirada de residuos y actuaciones específicas en parques y avenidas principales.\n\nDesde Limasam se destaca la importancia de la colaboración ciudadana para mantener la ciudad en buenas condiciones, recordando la necesidad de respetar los horarios de depósito de basura y el uso correcto de los contenedores.\n\nEsta iniciativa se enmarca dentro del compromiso del Ayuntamiento de Málaga con la mejora continua de los servicios públicos, con el objetivo de ofrecer una ciudad más limpia y agradable para todos.',
+                        date: '2026-02-04T14:59:35.997Z'
+                    }
+                ];
+                
+                displayNews();
+            } catch (error) {
+                console.error('Error al cargar las noticias:', error);
+                document.getElementById('empty-state').style.display = 'block';
+            }
+        }
+
+        // Funcionalidad para el menú hamburguesa
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Mostrar noticias
+        function displayNews() {
+            const container = document.getElementById('news-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            // Filtrar noticias
+            let filteredNews = allNews;
+            
+            if (currentFilter !== 'all') {
+                filteredNews = filteredNews.filter(item => item.category === currentFilter);
+            }
+            
+            if (currentSearch.trim() !== '') {
+                const searchTerm = currentSearch.toLowerCase();
+                filteredNews = filteredNews.filter(item => 
+                    item.title.toLowerCase().includes(searchTerm) || 
+                    item.content.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Mostrar estado vacío si no hay noticias
+            if (filteredNews.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            // Ocultar estado vacío y mostrar noticias
+            emptyState.style.display = 'none';
+            
+            // Ordenar por fecha (más recientes primero)
+            filteredNews.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // Generar HTML de las noticias
+            container.innerHTML = filteredNews.map(item => `
+                <div class="news-card" data-category="${item.category}">
+                    <div class="news-image-container">
+                        <img src="${item.image}" class="news-image" alt="${item.title}" loading="lazy">
+                        <span class="news-category">${getCategoryName(item.category)}</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">${item.title}</h3>
+                        <p class="news-excerpt">${item.content.substring(0, 120)}${item.content.length > 120 ? '...' : ''}</p>
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="far fa-calendar"></i> ${formatDate(item.date)}
+                            </span>
+                            <button class="read-more-btn" onclick="viewNews('${item.id}')">
+                                Leer más <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'general': 'General',
+                'eventos': 'Evento',
+                'anuncios': 'Anuncio',
+                'actualizaciones': 'Actualización',
+                'logros': 'Logro'
+            };
+            return categories[category] || 'General';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('es-ES', options);
+        }
+
+        function viewNews(id) {
+            const item = allNews.find(n => n.id === id);
+            if (!item) return;
+            
+            // Mostrar modal con la noticia completa
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-image').src = item.image;
+            document.getElementById('modal-image').alt = item.title;
+            document.getElementById('modal-category').textContent = getCategoryName(item.category);
+            document.getElementById('modal-date-text').textContent = formatDate(item.date);
+            document.getElementById('modal-content').innerHTML = `<p>${item.content.replace(/\n/g, '</p><p>')}</p>`;
+            
+            // Mostrar modal
+            document.getElementById('news-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('news-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function filterNews(category) {
+            currentFilter = category;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            displayNews();
+        }
+
+        // Búsqueda en tiempo real
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            currentSearch = e.target.value;
+            displayNews();
+        });
+
+        // Cargar noticias al inicio
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNewsFromWordPress();
+            
+            // Cerrar menú al hacer clic fuera
+            document.addEventListener('click', function(e) {
+                if (!hamburger.contains(e.target) && !navMenu.contains(e.target) && navMenu.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // Cerrar modal con Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
